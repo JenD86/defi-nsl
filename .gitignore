@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+myenv/
+
+# Training data and outputs
+training_data/
+training_data_full_scale/
+episodes/
+*.jsonl
+disl_batches/
+
+# Generated analysis artifacts
+contract_analysis.json
+tier_a_contracts.json
+
+# Other JSON (keep specific exceptions above)
+*.json
+
+# Logs and temporary files
+*.log
+*.tmp
+/tmp/
+.cache/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# API keys and secrets
+.env
+*.key
+secrets.txt
+
+# Foundry/Forge artifacts
+out/
+cache/
+broadcast/
+
+# Node modules (if any)
+node_modules/
+
+# Archive directory and results folders
+archive/
+*_full_scale_results_*/
+full_scale_results_*/
+lmeow/
+
+# Embedded repositories
+damn-vulnerable-defi/
