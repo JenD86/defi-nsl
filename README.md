@@ -120,7 +120,34 @@ python3 disl/deployment/full_scale_runner.py \
 | `--batch-size` | 50 | Contracts processed per batch |
 | `--tiers A B …` | A B C | Only process contracts in the specified tiers |
 
-### Step 4 — Analyze results (optional)
+### Step 4 — Generate training data
+
+The pipeline calls this automatically at the end of a complete run. If you interrupted a run early (Ctrl+C), run it manually:
+
+```bash
+python3 make_training_data.py \
+  --out-dir full_scale_results_YYYYMMDD_HHMMSS/training_data/ \
+  full_scale_results_YYYYMMDD_HHMMSS/episodes/*.json
+```
+
+Add `--stats` to print a summary without writing any files:
+
+```bash
+python3 make_training_data.py --stats full_scale_results_YYYYMMDD_HHMMSS/episodes/*.json
+```
+
+Episodes are classified by economic outcome and written to the corresponding subfolder under `training_data/`:
+
+| Category | Meaning |
+|----------|---------|
+| `attacker_gains/` | Attacker wallet increased — perfect exploit |
+| `target_loses/` | Contract lost funds but attacker didn't net profit |
+| `uneconomic_exploit/` | State changed, no economic impact |
+| `failed_to_exploit/` | No meaningful exploit achieved |
+
+Each file is a `.jsonl` of orchestrator or worker conversation pairs ready for SFT fine-tuning.
+
+### Step 5 — Analyze results (optional)
 
 ```bash
 # Analyze episodes from a specific run
