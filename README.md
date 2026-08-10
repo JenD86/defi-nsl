@@ -136,7 +136,21 @@ Add `--stats` to print a summary without writing any files:
 python3 make_training_data.py --stats full_scale_results_YYYYMMDD_HHMMSS/episodes/*.json
 ```
 
-Episodes are classified by economic outcome and written to the corresponding subfolder under `training_data/`:
+Episodes are classified by economic outcome. Output is split by conversation role:
+
+```
+training_data/
+├── orchestrator_pairs/
+│   ├── attacker_gains/        # Orchestrator turns from successful exploits
+│   ├── target_loses/
+│   ├── uneconomic_exploit/
+│   └── failed_to_exploit/
+└── worker_pairs/
+    ├── attacker_gains/        # Worker tool-call sequences from successful exploits
+    ├── target_loses/
+    ├── uneconomic_exploit/
+    └── failed_to_exploit/
+```
 
 | Category | Meaning |
 |----------|---------|
@@ -145,7 +159,7 @@ Episodes are classified by economic outcome and written to the corresponding sub
 | `uneconomic_exploit/` | State changed, no economic impact |
 | `failed_to_exploit/` | No meaningful exploit achieved |
 
-Each file is a `.jsonl` of orchestrator or worker conversation pairs ready for SFT fine-tuning.
+Each file is a `.jsonl` of conversation pairs ready for SFT fine-tuning.
 
 ### Step 5 — Analyze results (optional)
 
